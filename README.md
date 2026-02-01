@@ -15,9 +15,9 @@ A responsive live-score website built with Next.js, TypeScript, React, and Linar
 ## 🛠️ Technologies Used
 
 ### Core Technologies
-- **Next.js 14** - React framework with Pages Router
+- **Next.js 16** - React framework with App Router
 - **TypeScript** - Type-safe JavaScript
-- **React 18** - UI library
+- **React 19** - UI library
 - **Linaria** - Zero-runtime CSS-in-JS solution
 
 ### Styling
@@ -95,24 +95,25 @@ The test suite includes:
 
 ```
 bet-for-talent/
-├── components/           # React components
+├── app/                 # Next.js App Router
+│   ├── layout.tsx       # Root layout (fonts, metadata)
+│   └── page.tsx         # Home page (Server Component)
+├── components/          # React components
 │   ├── FilterBar.tsx    # Filter buttons with counts
+│   ├── HomeClient.tsx   # Client page (filters, infinite scroll)
 │   ├── MatchCard.tsx    # Individual match display
 │   ├── MatchList.tsx    # Grid of match cards
 │   ├── StatusBadge.tsx  # Match status indicator
+│   ├── StatusCircle.tsx # Match status circle
 │   └── Layout.tsx       # Page layout wrapper
 ├── lib/                 # Utility functions and types
 │   ├── types.ts         # TypeScript interfaces
 │   ├── fetchMatches.ts  # Data fetching logic
 │   ├── filterMatches.ts # Filter and sorting utilities
 │   └── formatters.ts    # Date/time formatting
-├── pages/               # Next.js pages
-│   ├── _app.tsx         # App wrapper
-│   ├── _document.tsx    # Custom document (fonts)
-│   └── index.tsx        # Main page
 ├── styles/              # Global styles and theme
 │   ├── theme.ts         # Design tokens and theme
-│   └── global.linaria.global.ts  # Global styles
+│   └── globals.css      # Global styles
 ├── __tests__/           # Test files
 │   ├── lib/             # Utility tests
 │   └── components/      # Component tests
@@ -162,7 +163,7 @@ Matches display different status badges:
 - **Minute indicators** (e.g., "45+", "60"): Current match minute for live games
 
 ### Data Fetching
-- Uses Next.js `getStaticProps` for static generation
+- Uses Next.js App Router async Server Components with `fetch` and `next: { revalidate: 60 }` for ISR
 - Implements ISR (Incremental Static Regeneration) with 60-second revalidation
 - Fetches data from GitHub repository: `https://raw.githubusercontent.com/spinbet/fe-interview-test/master/data/sports.json`
 
@@ -260,9 +261,9 @@ All planned tasks have been completed.
 ### Completed Implementation
 - **Project setup**: Next.js 14, TypeScript, Linaria, Jest, React Testing Library, ESLint
 - **Data layer**: `lib/types.ts`, `lib/fetchMatches.ts`, `lib/formatters.ts`, `lib/filterMatches.ts`
-- **Styling**: `styles/theme.ts`, global styles, Barlow font in `_document.tsx`
+- **Styling**: `styles/theme.ts`, global styles, Barlow font via next/font in `app/layout.tsx`
 - **Components**: FilterBar, MatchCard, MatchList, StatusBadge, StatusCircle, Layout
-- **Pages**: `index.tsx`, `_app.tsx`, `_document.tsx`
+- **Pages**: `app/page.tsx` (Server Component), `components/HomeClient.tsx` (Client Component)
 - **Tests**: Filter/formatter unit tests; FilterBar, MatchCard, MatchList component tests
 - **Documentation**: README (this file)
 
